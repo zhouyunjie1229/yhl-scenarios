@@ -1,0 +1,199 @@
+{
+  "phase": "第三阶段：快速筛选",
+  "date": "2026-05-08",
+  "model_used": "deepseek-v3.2",
+  "assessment_criteria": {
+    "desktop_research_feasibility": {
+      "data_availability": {
+        "weight": 40,
+        "description": "流行病学数据、市场规模数据、用户行为数据是否公开可查",
+        "scoring_guideline": "40分：数据丰富易得；30分：有部分数据；20分：数据有限；10分：数据难寻"
+      },
+      "tcm_evidence_searchability": {
+        "weight": 30,
+        "description": "是否有公开的中医教材/指南引用？是否有可查到的临床研究？",
+        "scoring_guideline": "30分：理论成熟，教材引用多；20分：有理论支持；10分：理论支持弱"
+      },
+      "scene_boundary_clarity": {
+        "weight": 30,
+        "description": "场景定义是否具体？辨证逻辑是否清晰可标准化？",
+        "scoring_guideline": "30分：症状具体、触发点明确、辨证清晰；20分：部分明确；10分：模糊泛化"
+      }
+    },
+    "thresholds": {
+      "strong": "≥70分：案头可论证性强",
+      "medium": "60-69分：案头可论证性中等，标注数据风险",
+      "weak": "50-59分：案头可论证性弱，建议暂缓",
+      "very_weak": "<50分：案头可论证性极弱，淘汰"
+    }
+  },
+  "scenes_assessment": [
+    {
+      "id": 1,
+      "name": "S01-经前综合征/痛经调理",
+      "category": "妇科与生殖健康",
+      "source": "已有场景",
+      "data_availability_score": 32,
+      "data_availability_reason": "痛经流行病学数据丰富（患病率50-60%），相关研究多，公开数据相对易得",
+      "tcm_evidence_score": 25,
+      "tcm_evidence_reason": "中医妇科理论成熟（冲任气血失调），教材引用明确，非药物干预临床验证较多",
+      "boundary_clarity_score": 28,
+      "boundary_clarity_reason": "症状具体（痛经、情绪波动），触发点明确（经期），辨证逻辑清晰（气滞血瘀、寒凝血瘀等分型）",
+      "total_score": 85,
+      "assessment_result": "案头可论证性强",
+      "data_verification_status": "已有初步论证，需重新验证",
+      "notes": "已有痛经场景深度分析报告（83分S级），理论框架扎实"
+    },
+    {
+      "id": 2,
+      "name": "S13-经前乳房胀痛调理",
+      "category": "妇科与生殖健康",
+      "source": "已有场景",
+      "data_availability_score": 28,
+      "data_availability_reason": "经前乳房胀痛是常见症状，有流行病学数据，但不如痛经数据丰富",
+      "tcm_evidence_score": 24,
+      "tcm_evidence_reason": "中医肝郁气滞理论成熟，教材有明确论述，穴位按摩等干预有验证",
+      "boundary_clarity_score": 26,
+      "boundary_clarity_reason": "症状具体（乳房胀痛），触发点明确（经前1-2周），但可能与S01重叠",
+      "total_score": 78,
+      "assessment_result": "案头可论证性强",
+      "data_verification_status": "已有初步论证，需重新验证",
+      "notes": "与S01相关但可独立，边界稍显重叠"
+    },
+    {
+      "id": 3,
+      "name": "S05-产后体质调养",
+      "category": "妇科与生殖健康",
+      "source": "已有场景",
+      "data_availability_score": 30,
+      "data_availability_reason": "产后调理需求明确，有市场规模数据，但具体症状数据不如痛经丰富",
+      "tcm_evidence_score": 26,
+      "tcm_evidence_reason": "中医产后气血亏虚理论成熟，食疗方剂（五红汤等）有明确记载",
+      "boundary_clarity_score": 25,
+      "boundary_clarity_reason": "症状较具体（乏力、虚汗、恶露不尽），但产后时间跨度大，边界稍宽",
+      "total_score": 81,
+      "assessment_result": "案头可论证性强",
+      "data_verification_status": "已有初步论证，需重新验证",
+      "notes": "已有初步评分，需重新论证"
+    },
+    {
+      "id": 4,
+      "name": "孕早期妊娠反应调理",
+      "category": "妇科与生殖健康",
+      "source": "新增场景",
+      "data_availability_score": 25,
+      "data_availability_reason": "妊娠反应常见，但涉及孕妇群体，公开流行病学数据可能有限",
+      "tcm_evidence_score": 22,
+      "tcm_evidence_reason": "中医有妊娠恶阻理论，但涉及孕妇需谨慎，非药物干预证据相对有限",
+      "boundary_clarity_score": 24,
+      "boundary_clarity_reason": "症状具体（恶心呕吐），触发点明确（孕早期），但涉及人群特殊，合规风险需考虑",
+      "total_score": 71,
+      "assessment_result": "案头可论证性强",
+      "data_verification_status": "理论推导，缺乏数据验证",
+      "notes": "涉及孕妇群体，合规安全性需重点评估"
+    },
+    {
+      "id": 5,
+      "name": "更年期综合征调理",
+      "category": "妇科与生殖健康",
+      "source": "新增场景",
+      "data_availability_score": 28,
+      "data_availability_reason": "更年期症状常见，有流行病学数据，中老年女性市场明确",
+      "tcm_evidence_score": 24,
+      "tcm_evidence_reason": "中医肾虚、冲任失调理论可解释更年期症状，但辨证相对复杂",
+      "boundary_clarity_score": 22,
+      "boundary_clarity_reason": "症状多样（潮热、盗汗、情绪波动），时间跨度大，边界较宽",
+      "total_score": 74,
+      "assessment_result": "案头可论证性强",
+      "data_verification_status": "理论推导，缺乏数据验证",
+      "notes": "症状多样，辨证可能较复杂"
+    },
+    {
+      "id": 6,
+      "name": "S03-功能性消化不良/饭后食积",
+      "category": "消化系统",
+      "source": "已有场景",
+      "data_availability_score": 34,
+      "data_availability_reason": "消化不良非常常见，流行病学数据丰富，几乎人人都有体验",
+      "tcm_evidence_score": 26,
+      "tcm_evidence_reason": "中医脾胃理论成熟，食积辨证清晰，食疗方剂（山楂、陈皮）明确",
+      "boundary_clarity_score": 29,
+      "boundary_clarity_reason": "症状具体（腹胀、嗳气），触发点明确（饭后），辨证逻辑清晰",
+      "total_score": 89,
+      "assessment_result": "案头可论证性强",
+      "data_verification_status": "已有初步论证，需重新验证",
+      "notes": "高频场景（一日三餐），已有初步评分"
+    },
+    {
+      "id": 7,
+      "name": "S08-情绪化进食/情绪性胃肠功能紊乱",
+      "category": "消化系统",
+      "source": "已有场景",
+      "data_availability_score": 26,
+      "data_availability_reason": "情绪相关消化问题常见，但数据可能不如单纯消化不良丰富",
+      "tcm_evidence_score": 23,
+      "tcm_evidence_reason": "中医肝脾不和理论可解释，但情志与消化关联的实证研究可能有限",
+      "boundary_clarity_score": 24,
+      "boundary_clarity_reason": "症状具体（情绪波动后消化症状），但情绪触发点较主观",
+      "total_score": 73,
+      "assessment_result": "案头可论证性强",
+      "data_verification_status": "已有初步论证，需重新验证",
+      "notes": "涉及情志因素，辨证可能较复杂"
+    },
+    {
+      "id": 8,
+      "name": "S15-小儿积食家长端指导",
+      "category": "消化系统",
+      "source": "已有场景",
+      "data_availability_score": 28,
+      "data_availability_reason": "小儿积食常见，家长关注度高，但儿童数据可能不如成人丰富",
+      "tcm_evidence_score": 25,
+      "tcm_evidence_reason": "中医小儿食积理论成熟，推拿、食疗等非药物干预有明确记载",
+      "boundary_clarity_score": 26,
+      "boundary_clarity_reason": "症状具体（食欲不振、腹胀），触发点明确（吃多后），但涉及儿童需家长端",
+      "total_score": 79,
+      "assessment_result": "案头可论证性强",
+      "data_verification_status": "已有初步论证，需重新验证",
+      "notes": "涉及儿童群体，需家长端操作"
+    },
+    {
+      "id": 9,
+      "name": "旅行者消化不良调理",
+      "category": "消化系统",
+      "source": "新增场景（S03变体）",
+      "data_availability_score": 22,
+      "data_availability_reason": "旅行者腹泻/消化不良常见，但具体流行病学数据可能有限",
+      "tcm_evidence_score": 20,
+      "tcm_evidence_reason": "中医水土不服理论可解释，但针对性研究可能有限",
+      "boundary_clarity_score": 27,
+      "boundary_clarity_reason": "症状具体（旅行后消化问题），触发点明确（旅行场景），边界清晰",
+      "total_score": 69,
+      "assessment_result": "案头可论证性中等",
+      "data_verification_status": "理论推导，缺乏数据验证",
+      "notes": "S03的特定场景变体，数据风险中等"
+    },
+    {
+      "id": 10,
+      "name": "胃热炽盛调理",
+      "category": "消化系统",
+      "source": "新增场景",
+      "data_availability_score": 24,
+      "data_availability_reason": "胃热症状常见（口臭、牙龈肿痛），但具体数据可能有限",
+      "tcm_evidence_score": 22,
+      "tcm_evidence_reason": "中医胃热理论明确，但与其他消化问题有重叠",
+      "boundary_clarity_score": 23,
+      "boundary_clarity_reason": "症状具体（口臭、便秘），但可能与S03、S07重叠",
+      "total_score": 69,
+      "assessment_result": "案头可论证性中等",
+      "data_verification_status": "理论推导，缺乏数据验证",
+      "notes": "与口腔溃疡、消化不良有重叠，边界不够清晰"
+    }
+  ],
+  "summary": {
+    "total_scenes_assessed": 10,
+    "scenes_above_70": 8,
+    "scenes_60_69": 2,
+    "scenes_below_60": 0,
+    "next_steps": "继续评估剩余18个场景"
+  }
+}

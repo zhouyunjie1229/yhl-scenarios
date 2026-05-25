@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# 备份文件
+*.zip
+*.bak
+*.backup
+
+# 临时文件
+*.tmp
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# 系统文件
+Thumbs.db

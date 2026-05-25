@@ -1,0 +1,160 @@
+{
+  "phase": "第一阶段：补强评估标准",
+  "date": "2026-05-08",
+  "model_used": "deepseek-v3.2",
+  "status": "分析完成，待用户确认",
+  "quantitative_anchors": {
+    "convenience_store_test": {
+      "problem": "依赖主观判断'用户第一反应是什么'，无统一操作方法和量化标准",
+      "solution": "搜索词对比法",
+      "operational_steps": [
+        "用百度指数/微信指数对比相关搜索词",
+        "中医向搜索词：'{问题}怎么调理'、'{问题}中医怎么办'",
+        "西医/药店向搜索词：'{问题}吃什么药'、'{问题}医院挂什么科'",
+        "计算：中医向搜索量 ÷ (中医向+西医向搜索量) = 中医首选比例"
+      ],
+      "thresholds": {
+        "pass": "中医首选比例 ≥ 40%",
+        "need_verification": "中医首选比例 20%-40%",
+        "fail": "中医首选比例 < 20%"
+      },
+      "data_availability": "百度指数/微信指数的搜索量对比（通过浏览器自动化）",
+      "data_level": "A级（已核实）"
+    },
+    "attention_competitor": {
+      "problem": "如何识别'注意力竞品'？如何量化'占据心智和日常使用习惯'？",
+      "solution": "多维度识别路径",
+      "operational_steps": [
+        "搜索'{问题}怎么办'在小红书/知乎的讨论量",
+        "查看相关App的七麦数据（排名、评分、预估下载量）",
+        "识别用户在该场景下常用的非中医类App"
+      ],
+      "quantitative_indicators": {
+        "strong_content_competitor": "小红书相关笔记数 > 10万条",
+        "strong_function_competitor": "相关App七麦排名前100",
+        "strong_attention_competitor": "用户讨论中高频提及的App（≥3次）"
+      },
+      "data_availability": "小红书/知乎搜索结果数量、七麦App排名和预估下载量",
+      "data_level": "A级（已核实）"
+    },
+    "make_do_solution": {
+      "problem": "如何判断'习惯性忍受'？有无量化指标？",
+      "solution": "社交平台讨论分析",
+      "operational_steps": [
+        "搜索'{问题}忍一忍'、'{问题}硬扛'在小红书/知乎的讨论量",
+        "查看用户讨论中是否出现标准化的'凑合方案组合'",
+        "搜索'{问题}习惯了'的讨论，判断用户是否已形成忍受习惯"
+      ],
+      "quantitative_indicators": {
+        "obvious_make_do": "'忍/扛'相关讨论占比 ≥ 30%",
+        "standardized_make_do_combo": "有标准化'凑合方案组合'",
+        "habitual_endurance": "用户表达'习惯了/就这样吧'"
+      },
+      "discount_rules": {
+        "slight_make_do": "替代方案弱得分打8折",
+        "obvious_make_do": "得分打6-7折",
+        "severe_habitual_endurance": "得分打5折"
+      },
+      "data_availability": "小红书/知乎搜索结果分析",
+      "data_level": "B级（部分核实）"
+    },
+    "trust_feasibility": {
+      "problem": "如何评估'可解释性'和'即时正反馈'的强弱？下调分数的依据？",
+      "solution": "结构化评估框架",
+      "explanatory_assessment": {
+        "criterion": "中医辨证逻辑能否用 ≤ 3句话向普通用户解释清楚",
+        "visualization": "能否用可视化方式呈现辨证结果"
+      },
+      "immediate_feedback_assessment": {
+        "criterion": "调理方案中有多少比例的措施能在24小时内让用户感知到变化",
+        "examples": "穴位按摩（5-10分钟见效） vs 食疗调理（1-2天见效）"
+      },
+      "deduction_rules": {
+        "weak_explanatory": "扣5分",
+        "weak_immediate_feedback": "扣5-10分",
+        "both_weak": "扣10-15分"
+      },
+      "data_availability": "逻辑分析，无需外部数据",
+      "data_level": "C级（估算值）"
+    },
+    "tcm_evidence_strength": {
+      "problem": "如何评估'临床广泛验证'？需要多少篇RCT？",
+      "solution": "证据层级评估",
+      "evidence_levels": {
+        "A_strong": "有Meta分析/系统综述支持，样本量 ≥ 1000",
+        "B_medium": "有RCT研究支持，样本量 ≥ 100",
+        "C_weak": "只有病例报告/专家经验，或无公开研究数据"
+      },
+      "data_availability": "论文标题和摘要（判断研究类型和样本量），无法获取全文",
+      "data_level": "B级（部分核实）",
+      "risk_annotation": {
+        "only_C_level": "标注'中医证据强度弱，需进一步验证'",
+        "no_research_data": "标注'缺乏循证医学证据支持'"
+      }
+    },
+    "attitude_data_discount": {
+      "problem": "打3折还是5折的依据是什么？不同场景是否有差异？",
+      "solution": "多因素折扣规则",
+      "discount_basis": {
+        "scene_novelty": "全新场景（无类似产品）打3折，成熟场景（有类似产品）打5折",
+        "payment_amount": "客单价越高，折扣越大（50元以下打4折，200元以上打3折）",
+        "user_group": "年轻用户（尝试意愿高）打4折，中老年用户（保守）打3折"
+      },
+      "behavior_data_anchor": {
+        "priority": "参考同类产品的真实转化率（通过七麦/蝉大师数据估算）",
+        "fallback": "无同类产品时，参考健康类App平均转化率（1-3%）"
+      },
+      "data_availability": "七麦/蝉大师数据、行业报告",
+      "data_level": "B级（部分核实）"
+    }
+  },
+  "new_dimensions": {
+    "desktop_research_feasibility": {
+      "definition": "评估一个场景是否能用纯公开资料完成可行性论证",
+      "assessment_points": {
+        "data_availability": {
+          "weight": 40,
+          "criteria": [
+            "流行病学数据是否公开可查？",
+            "市场规模数据是否有行业报告支持？",
+            "用户行为数据（搜索指数、社交讨论）是否可获得？"
+          ]
+        },
+        "tcm_evidence_searchability": {
+          "weight": 30,
+          "criteria": [
+            "是否有公开的中医教材/指南引用？",
+            "是否有可查到的临床研究（至少摘要）？"
+          ]
+        },
+        "scene_boundary_clarity": {
+          "weight": 30,
+          "criteria": [
+            "场景定义是否具体，不与其他场景重叠？",
+            "辨证逻辑是否清晰，可标准化？"
+          ]
+        }
+      },
+      "scoring_standard": {
+        "≥70": "案头可论证性强，适合纯公开资料论证",
+        "50-69": "案头可论证性中等，部分数据需估算",
+        "<50": "案头可论证性弱，不建议作为首批论证场景"
+      }
+    }
+  },
+  "data_credibility_layers": {
+    "A_verified": "有明确出处、可公开访问、来源权威",
+    "B_partially_verified": "找到了引用来源但无法验证全文",
+    "C_estimated": "基于多个间接来源推算、实验室数据打折后的值、态度数据打折后的值",
+    "application_rules": {
+      "key_argument_points": "否决项判定、高频/替代方案评分应尽量使用A级数据",
+      "scene_annotation": "每个场景需标注A:B:C的数据比例",
+      "risk_warning": "A级数据占比 < 50%的场景需标注'数据可信度风险'"
+    }
+  },
+  "next_steps": [
+    "用户确认量化锚点是否合理、可操作",
+    "补充到《场景筛选标准》文件中",
+    "基于补强后的标准进行第二阶段场景扩源"
+  ]
+}
